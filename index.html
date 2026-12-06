@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, friendly learning app for one person: bright, calm, encouraging, no scores
+   IDEA a lesson path through the Management Accounting syllabus, guided by Jarvis the robot
+   PICTURE a sky-blue greeting banner with Jarvis waving, then a winding path of glossy lesson buttons
+   COLOUR white ground, sky blue lead, Jarvis red and yellow as accents, green for right, coral for wrong
+   TYPE Nunito 900 for headings and buttons, Nunito for text
+   LAYOUT laptop: side nav + centre column + side panel; phone: tab bar at bottom, panel folds into the banner */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111a26);--card:light-dark(#ffffff,#192434);--ink:light-dark(#273046,#eef2f8);--soft:light-dark(#768099,#9ca7bb);--line:light-dark(#e3e8f2,#2a3749);--tint:light-dark(#f2f6fd,#172131);--pri:#2a8cf0;--prid:#1a68c4;--sky1:light-dark(#dff1ff,#14304d);--sky2:light-dark(#bfe3ff,#0f2238);--red:#e8352c;--redd:#b11f19;--sun:#ffc928;--sund:#d9a100;--ok:#2bb673;--okd:#1f8f58;--bad:#f2545b;--badd:#c9353b;--okbg:light-dark(#dbf7e8,#153526);--badbg:light-dark(#ffe3e4,#3a1c20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;font-weight:700;overflow-x:clip}
+h1,h2,h3{font-weight:900;letter-spacing:-.01em;line-height:1.1;margin:0}
+h2{font-size:30px;margin-bottom:14px}
+h3{font-size:20px;margin-bottom:10px}
+button,input,select,textarea{font:inherit;font-size:16px;color:var(--ink)}
+input,select,textarea{min-height:48px;padding:0 12px;border:2px solid var(--line);border-radius:12px;background:var(--tint);font-weight:700}
+textarea{padding:10px 12px;width:100%;min-height:90px}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--pri) 55%,transparent);outline-offset:2px}
+.btn{border:0;border-radius:14px;min-height:50px;padding:0 22px;font-weight:900;font-size:17px;cursor:pointer;background:var(--pri);color:#fff;box-shadow:0 4px 0 var(--prid);transition:transform .06s}
+.btn:active{transform:translateY(4px);box-shadow:none}
+.btn:disabled{background:var(--line);color:var(--soft);box-shadow:0 4px 0 color-mix(in srgb,var(--line) 80%,#000);cursor:default}
+.btn.ghost{background:var(--card);color:var(--pri);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.okb{background:var(--ok);box-shadow:0 4px 0 var(--okd)}
+.btn.badb{background:var(--bad);box-shadow:0 4px 0 var(--badd)}
+.btn.redb{background:var(--red);box-shadow:0 4px 0 var(--redd)}
+.btn.sm{min-height:42px;padding:0 14px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.muted{color:var(--soft);font-size:14px;font-weight:700}
+.box{border:2px solid var(--line);border-radius:20px;padding:18px;background:var(--card)}
+.jv{display:block;overflow:visible}
+.app{display:grid;grid-template-columns:220px minmax(0,1fr) 300px;max-width:1240px;margin:0 auto;min-height:100%}
+.nav{position:sticky;top:0;height:100vh;padding:20px 14px;border-right:2px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.logo{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:900;color:var(--red);padding:0 6px 16px}
+.logo .jv{width:44px;height:54px}
+.tab{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 12px;border-radius:12px;border:2px solid transparent;background:none;cursor:pointer;font-weight:900;font-size:16px;color:var(--soft);text-align:left}
+.tab svg{width:28px;height:28px;flex:none}
+.tab.on{color:var(--pri);background:color-mix(in srgb,var(--pri) 10%,var(--bg));border-color:color-mix(in srgb,var(--pri) 45%,transparent)}
+main{padding:22px clamp(16px,3vw,40px) 120px}
+.rail{padding:22px 20px 22px 0;display:flex;flex-direction:column;gap:16px}
+/* hero */
+.hero{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,var(--sky1),var(--sky2));min-height:220px;display:grid;grid-template-columns:minmax(0,1fr) 170px;align-items:end;margin-bottom:26px}
+.hero svg.sky{position:absolute;inset:0;width:100%;height:100%}
+.hero .txt{position:relative;padding:24px 0 24px 26px;align-self:center}
+.hero h1{font-size:clamp(28px,4.4vw,40px)}
+.hero p{margin:6px 0 14px;font-size:17px}
+.hero .jv{position:relative;width:170px;height:212px;margin:0 8px -6px 0}
+.mini{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:15px}
+.mini b{font-weight:900}
+/* path */
+.unit{position:relative;overflow:hidden;border-radius:20px;padding:18px 22px;color:#fff;box-shadow:0 5px 0 var(--d);margin:10px 0 30px;display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--c)}
+.unit::after{content:"";position:absolute;right:-30px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgb(255 255 255/.12);box-shadow:-90px 70px 0 -30px rgb(255 255 255/.08)}
+.unit>*{position:relative}
+.unit b{display:block;font-size:14px;opacity:.92}
+.unit span{font-size:21px;font-weight:900;line-height:1.15}
+.unit em{font-style:normal;font-weight:900;font-size:15px;white-space:nowrap;background:rgb(255 255 255/.22);border-radius:10px;padding:6px 10px}
+.trail{position:relative;display:flex;flex-direction:column;align-items:center;gap:24px;padding-bottom:40px}
+.trail .jv{position:absolute;top:24px;width:120px;height:150px}
+.node{display:flex;flex-direction:column;align-items:center;gap:6px;width:190px}
+.dot{position:relative;width:78px;height:72px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,rgb(255 255 255/.45),transparent 42%),var(--c);box-shadow:0 7px 0 var(--d),0 12px 18px -6px color-mix(in srgb,var(--d) 60%,transparent);color:#fff;transition:transform .06s}
+.dot:active{transform:translateY(6px);box-shadow:none}
+.dot svg{width:34px;height:34px;filter:drop-shadow(0 2px 0 rgb(0 0 0/.15))}
+.node.todo .dot{--c:light-dark(#e6eaf2,#2c3a4e);--d:light-dark(#c9cfdc,#202b3b);color:var(--soft);background:var(--c)}
+.node.done .dot{--c:var(--sun);--d:var(--sund)}
+.node.next .dot{outline:7px solid color-mix(in srgb,var(--c) 22%,transparent);outline-offset:5px}
+.node small{font-size:14px;font-weight:800;text-align:center;line-height:1.2;color:var(--soft)}
+.node.next small{color:var(--ink)}
+.go{background:var(--card);border:2px solid var(--line);color:var(--c);font-weight:900;border-radius:10px;padding:2px 12px;font-size:14px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}}
+.hopper{animation:hop 1.2s ease-in-out 2}
+@media(prefers-reduced-motion:reduce){.go,.hopper,.spin i{animation:none}.btn,.dot{transition:none}}
+/* lesson */
+.lesson{position:fixed;inset:0;background:var(--bg);z-index:20;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.lbar{display:flex;align-items:center;gap:16px;padding:16px max(4vw,16px);max-width:1000px;width:100%;margin:0 auto}
+.x{border:0;background:none;cursor:pointer;color:var(--soft);font-size:32px;line-height:1;min-width:44px;min-height:44px;font-weight:900}
+.prog{flex:1;height:18px;border-radius:10px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(var(--ok),var(--okd));border-radius:10px;transition:width .3s;box-shadow:inset 0 4px 0 rgb(255 255 255/.25)}
+.count{font-weight:900;color:var(--soft);white-space:nowrap;font-size:15px}
+.lbody{overflow-y:auto;padding:8px max(4vw,16px) 24px}
+.lin{max-width:660px;margin:0 auto}
+.say{display:flex;align-items:flex-end;gap:10px;margin:8px 0 22px}
+.say .jv{width:100px;height:125px;flex:none}
+.bubble{position:relative;border:2px solid var(--line);border-radius:18px;padding:14px 16px;font-size:19px;font-weight:800;background:var(--card);margin-bottom:34px}
+.bubble::before{content:"";position:absolute;left:-10px;bottom:22px;width:16px;height:16px;background:var(--card);border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}
+.kicker{font-weight:900;color:var(--pri);font-size:15px;margin:0}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;border:2px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px;min-height:58px;cursor:pointer;font-weight:800;font-size:17px;box-shadow:0 4px 0 var(--line)}
+.opt kbd{flex:none;width:30px;height:30px;border:2px solid var(--line);border-radius:8px;display:grid;place-items:center;font:900 14px Nunito,sans-serif;color:var(--soft)}
+.opt.sel{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 10%,var(--card));box-shadow:0 4px 0 var(--pri);color:var(--pri)}
+.opt.sel kbd{border-color:var(--pri);color:var(--pri)}
+.opt.right{border-color:var(--ok);background:var(--okbg);box-shadow:0 4px 0 var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg);box-shadow:0 4px 0 var(--bad)}
+.lfoot{border-top:2px solid var(--line);padding:18px max(4vw,16px) max(18px,env(safe-area-inset-bottom))}
+.lfoot.ok{background:var(--okbg);border-color:transparent}
+.lfoot.bad{background:var(--badbg);border-color:transparent}
+.fin{max-width:660px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.fb{flex:1 1 300px}
+.fb h3{margin:0 0 4px;font-size:22px}
+.ok .fb h3{color:var(--okd)}.bad .fb h3{color:var(--badd)}
+.fb p{margin:0;font-size:15.5px}
+.end{text-align:center;padding-top:3vh}
+.end .jv{width:170px;height:212px;margin:0 auto}
+.end h2{font-size:34px;color:var(--red);margin:12px 0 18px}
+.tiles{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.tile{border:2px solid var(--c);border-radius:16px;overflow:hidden;min-width:140px}
+.tile b{display:block;background:var(--c);color:#fff;font-size:14px;padding:4px}
+.tile span{display:block;font-size:24px;font-weight:900;padding:10px;color:var(--c)}
+.spin{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.spin i{width:12px;height:12px;border-radius:50%;background:var(--pri);animation:bob 1s infinite}
+.spin i:nth-child(2){animation-delay:.15s}.spin i:nth-child(3){animation-delay:.3s}
+/* practice */
+.fc{position:relative;min-height:250px;border:2px solid var(--line);border-radius:22px;box-shadow:0 6px 0 var(--line);background:var(--card);display:grid;place-content:center;text-align:center;padding:28px;cursor:pointer;margin:14px 0 20px}
+.fc .q{font-size:26px;font-weight:900;line-height:1.2}
+.fc .a{font-size:18px;margin-top:12px;color:var(--pri)}
+.fc .jv{position:absolute;right:10px;bottom:6px;width:64px;height:80px;opacity:.95}
+/* chat */
+.chat{height:min(56vh,540px);overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:4px 2px 10px}
+.mr{display:flex;gap:8px;align-items:flex-end;max-width:94%}
+.mr .jv{width:46px;height:58px;flex:none}
+.msg{padding:10px 14px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-size:16px;font-weight:600;overflow-wrap:anywhere}
+.msg p{margin:0 0 8px}.msg p:last-child{margin:0}.msg ul,.msg ol{margin:4px 0 8px;padding-left:22px}.msg b{font-weight:900}
+.me{background:var(--pri);color:#fff;border-color:var(--pri)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{min-height:40px;border:2px solid var(--line);border-radius:20px;background:var(--card);padding:0 14px;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.file{display:inline-flex;align-items:center;min-height:50px;padding:0 16px;border:2px dashed var(--line);border-radius:14px;cursor:pointer;font-weight:900;color:var(--pri)}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.head .jv{width:56px;height:70px}
+.head h2{margin:0}
+/* focus & tools */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.ring{position:relative;width:min(240px,64vw);aspect-ratio:1;margin:10px auto 16px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .t{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .t b{font-size:clamp(44px,10vw,60px);font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+#arc{transition:stroke-dashoffset .9s linear}
+.seg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:center;gap:10px;min-height:48px;border-bottom:2px solid var(--line)}
+.list label{flex:1;display:flex;gap:10px;align-items:center;cursor:pointer}
+.list input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--ok)}
+.done .txt{text-decoration:line-through;color:var(--soft)}
+.del{border:0;background:none;color:var(--soft);font-size:22px;min-width:40px;min-height:40px;cursor:pointer}
+.add{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.add input{flex:1 1 140px}
+.exam{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:10px;align-items:center;min-height:52px;border-bottom:2px solid var(--line)}
+.exam .d{font-size:24px;font-weight:900;color:var(--red);white-space:nowrap}
+.exam small{display:block;color:var(--soft);font-size:13px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.fields{display:grid;gap:8px}
+.fields label{display:grid;gap:2px;font-size:14px;color:var(--soft)}
+.res b{display:block;font-size:clamp(30px,5vw,40px);font-weight:900;color:var(--pri);line-height:1.1;overflow-wrap:anywhere}
+.res p{margin:6px 0;font-size:15px}
+.note{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);width:min(440px,92vw);background:var(--card);border:2px solid var(--sun);border-radius:20px;padding:14px;display:flex;gap:10px;align-items:center;box-shadow:0 6px 0 var(--sund);z-index:30}
+.note .jv{width:64px;height:80px;flex:none}
+.drop{display:flex;align-items:center;gap:16px;border:3px dashed color-mix(in srgb,var(--pri) 45%,var(--line));border-radius:22px;padding:16px 22px;background:color-mix(in srgb,var(--pri) 6%,var(--bg));cursor:pointer;margin-bottom:18px}
+.drop.over{background:color-mix(in srgb,var(--pri) 16%,var(--bg))}
+.drop .jv{width:86px;height:108px;flex:none}
+.drop b{display:block;font-size:21px;font-weight:900}
+.drop .muted{display:block;font-size:15px}
+.doc{border:2px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:14px;background:var(--card);box-shadow:0 4px 0 var(--line)}
+.doc.on{border-color:var(--pri);box-shadow:0 4px 0 var(--pri)}
+.dtop{display:flex;gap:12px;align-items:center}
+.dtop svg{width:40px;height:48px;flex:none}
+.dtop b{display:block;font-size:18px;font-weight:900;overflow-wrap:anywhere;line-height:1.2}
+.range{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;color:var(--soft);margin:12px 0}
+.range input{width:80px;min-height:40px}
+.docsel{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.docsel select{flex:1 1 200px}
+@media(max-width:1100px){.app{grid-template-columns:200px minmax(0,1fr)}.rail{display:none}}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}.nav{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;justify-content:space-around;padding:6px 4px max(6px,env(safe-area-inset-bottom));border-right:0;border-top:2px solid var(--line);background:var(--bg);z-index:10}.logo,.tab span{display:none}.tab{padding:0 10px}.two,.calc{grid-template-columns:minmax(0,1fr)}main{padding-top:14px}.unit span{font-size:18px}.hero{grid-template-columns:minmax(0,1fr) 120px}.hero .jv{width:120px;height:150px}.hero .txt{padding:20px 0 20px 18px}.trail .jv{width:90px;height:112px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4a"/><stop offset="1" stop-color="#d42a22"/></linearGradient>
+  <linearGradient id="gYel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#ffbe1a"/></linearGradient>
+  <linearGradient id="gGry" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9edf2"/><stop offset="1" stop-color="#9aa4b1"/></linearGradient>
+  <radialGradient id="gEye" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#7fe0ff"/><stop offset="1" stop-color="#1590d4"/></radialGradient>
+  <radialGradient id="gGlow"><stop offset="0" stop-color="#fff6b0"/><stop offset=".5" stop-color="#ffd84d" stop-opacity=".7"/><stop offset="1" stop-color="#ffd84d" stop-opacity="0"/></radialGradient>
+</defs></svg>
+<div class="app">
+  <nav class="nav" id="nav" aria-label="Sections"><div class="logo" id="logo"></div></nav>
+  <main>
+    <section id="v-learn">
+      <div class="hero">
+        <svg class="sky" viewBox="0 0 600 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g fill="#fff" opacity=".55"><ellipse cx="420" cy="50" rx="46" ry="16"/><ellipse cx="450" cy="40" rx="30" ry="16"/><ellipse cx="120" cy="200" rx="60" ry="14"/><ellipse cx="560" cy="150" rx="40" ry="12"/></g>
+          <g fill="#ffc928"><path d="M520 90l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" opacity=".7"/></g>
+        </svg>
+        <div class="txt"><h1 id="hi">Hi! Ready to study?</h1><p id="hiSub">Jarvis has your next lesson ready.</p><div class="row"><button class="btn redb" id="cont">Continue learning</button><button class="btn ghost" id="toFiles">Study my PDF</button></div>
+          <div class="mini" id="mini"></div></div>
+        <div id="heroBot"></div>
+      </div>
+      <div id="path"></div>
+      <p class="muted">Jarvis writes each lesson fresh with Claude. Three lessons also have built-in questions that work anywhere.</p>
+    </section>
+
+    <section id="v-files" hidden>
+      <div class="head" id="hFiles"><h2>My files</h2></div>
+      <label class="drop" id="drop"><input type="file" id="pdfIn" accept="application/pdf,.pdf,.txt,text/plain" hidden><span id="dropBot"></span><span><b>Upload a PDF</b><span class="muted" id="dropMsg">Lecture notes, a reviewer or a book chapter. Jarvis reads it, then explains it, quizzes you and makes flashcards from it.</span></span></label>
+      <div id="docs"></div>
+    </section>
+
+    <section id="v-practice" hidden>
+      <div class="head" id="hPractice"><h2>Practice cards</h2></div>
+      <div class="row"><select id="deck" aria-label="Deck"></select><span class="muted" id="fcCount"></span></div>
+      <div class="fc" id="fc" tabindex="0" role="button" aria-label="Flip card"></div>
+      <div class="row"><button class="btn badb" id="again">Again</button><button class="btn okb" id="good">Got it</button><button class="btn ghost" id="skip">Skip</button></div>
+      <details style="margin-top:18px"><summary class="muted" style="cursor:pointer;min-height:32px">Add your own card</summary>
+        <form class="fields" id="cardForm" style="margin-top:8px"><input id="cQ" placeholder="Term or question" aria-label="Front"><input id="cA" placeholder="Definition or answer" aria-label="Back"><button class="btn sm">Add card</button></form>
+      </details>
+    </section>
+
+    <section id="v-buddy" hidden>
+      <div class="head" id="hBuddy"><h2>Ask Jarvis</h2></div>
+      <div class="docsel"><span class="muted">Studying</span><select id="docSel" aria-label="Material Jarvis uses"></select></div>
+      <p class="muted" id="bOff" hidden>Jarvis runs on Claude, which isn't reachable in this view. Open this page on claude.ai while signed in.</p>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form id="askForm">
+        <textarea id="askIn" aria-label="Ask Jarvis" placeholder="e.g. Why does net income differ between absorption and variable costing?"></textarea>
+        <div class="row" style="margin-top:10px">
+          <button class="btn" id="askBtn">Ask</button>
+          <label class="file" id="photoLbl" hidden><input type="file" id="photo" accept="image/png,image/jpeg,image/webp,image/gif" hidden>Add photo</label>
+          <button type="button" class="btn ghost" id="clearChat">New chat</button>
+          <span class="muted" id="photoName"></span>
+        </div>
+      </form>
+    </section>
+
+    <section id="v-focus" hidden>
+      <div class="head" id="hFocus"><h2>Focus</h2></div>
+      <div class="two">
+        <div class="box">
+          <div class="seg" id="modes"></div>
+          <div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--line)" stroke-width="14"/><circle id="arc" cx="100" cy="100" r="88" fill="none" stroke="var(--pri)" stroke-width="14" stroke-linecap="round" stroke-dasharray="552.9" stroke-dashoffset="0"/></svg><div class="t"><b id="clock">25:00</b><span class="muted" id="clockSub">Focus</span></div></div>
+          <div class="row" style="justify-content:center"><select id="subj" aria-label="Subject"></select><button class="btn" id="start">Start</button><button class="btn ghost" id="reset">Reset</button></div>
+        </div>
+        <div style="display:grid;gap:16px;align-content:start">
+          <div class="box"><h3>Today's tasks</h3><ul class="list" id="tasks"></ul><form class="add" id="taskForm"><input id="taskIn" placeholder="Add a task" aria-label="New task"><button class="btn sm">Add</button></form></div>
+          <div class="box"><h3>Exams</h3><div id="exams"></div><form class="add" id="examForm"><input id="examName" placeholder="Exam name" aria-label="Exam name"><input id="examDate" type="date" aria-label="Exam date"><button class="btn sm">Add</button></form></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="v-tools" hidden>
+      <div class="head" id="hTools"><h2>Tools</h2></div>
+      <div class="box"><h3>Formula calculators</h3><div class="seg" id="calcTabs" style="justify-content:flex-start;margin-bottom:14px"></div><div class="calc"><div class="fields" id="calcIn"></div><div class="res" id="calcOut"></div></div></div>
+      <div class="box" style="margin-top:16px"><h3>Little notes</h3><p class="muted" style="margin-top:0">Jarvis delivers one after every finished lesson and focus block. One per line.</p><textarea id="notesIn" aria-label="Notes, one per line"></textarea><div class="row" style="margin-top:10px"><button class="btn sm" id="saveNotes">Save notes</button><button class="btn sm ghost" id="resetAll">Start fresh</button><span class="muted" id="saved"></span></div></div>
+      <p class="muted">The finished lessons, tasks and exams shown at first are sample entries. "Start fresh" clears them. Everything saves in this browser only.</p>
+    </section>
+  </main>
+  <aside class="rail" id="rail"></aside>
+</div>
+
+<div class="lesson" id="L" hidden role="dialog" aria-label="Lesson">
+  <div class="lbar"><button class="x" id="lx" aria-label="Close lesson">×</button><div class="prog"><i id="lprog"></i></div><span class="count" id="lcount"></span></div>
+  <div class="lbody"><div class="lin" id="lbody"></div></div>
+  <div class="lfoot" id="lfoot"></div>
+</div>
+<div class="note" id="keyBox" hidden role="dialog" aria-label="Access code"><span id="keyFace"></span><form id="keyForm" style="flex:1;display:grid;gap:8px"><b>Enter the access code</b><input id="keyIn" type="password" autocomplete="current-password" aria-label="Access code"><button class="btn sm">Save</button></form></div>
+<div class="note" id="note" hidden role="status"><span id="noteFace"></span><p style="margin:0;flex:1" id="noteTxt"></p><button class="btn sm" id="noteOk">Thanks ♡</button></div>
+
+<script>
+{
+const KEY='studyLedger.v3';
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d};
+const today=()=>dkey(new Date());
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Jarvis the robot ---------- */
+const OL='#5a1712';
+function arm(x1,y1,x2,y2,hand){return`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${OL}" stroke-width="17" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="url(#gRed)" stroke-width="12" stroke-linecap="round"/><circle cx="${(x1+x2)/2}" cy="${(y1+y2)/2}" r="6" fill="url(#gGry)" stroke="${OL}" stroke-width="2"/>${hand}`}
+const hand=(x,y)=>`<circle cx="${x}" cy="${y}" r="10" fill="url(#gYel)" stroke="${OL}" stroke-width="2.5"/><path d="M${x-6} ${y-7}a4 4 0 0 1 4-3M${x+2} ${y-9}a4 4 0 0 1 5 1" stroke="${OL}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+const thumb=(x,y)=>`<rect x="${x-9}" y="${y-6}" width="18" height="16" rx="6" fill="url(#gYel)" stroke="${OL}" stroke-width="2.5"/><rect x="${x-4}" y="${y-18}" width="8" height="14" rx="4" fill="url(#gYel)" stroke="${OL}" stroke-width="2.5"/>`;
+const bulb=(x,y)=>`<circle cx="${x}" cy="${y-20}" r="26" fill="url(#gGlow)"/><path d="M${x-9} ${y-22}a10 10 0 1 1 18 0c-2 3-4 5-4 9h-10c0-4-2-6-4-9Z" fill="#fff3a0" stroke="#c98d00" stroke-width="2"/><rect x="${x-5}" y="${y-13}" width="10" height="6" rx="2" fill="#aab3bf"/><path d="M${x-20} ${y-40}l3 5M${x+22} ${y-38}l-4 4M${x} ${y-50}v6" stroke="#ffc928" stroke-width="3" stroke-linecap="round"/>${hand(x,y)}`;
+function jarvis(p='wave'){
+  /* poses: wave, thumbs, cheer, point, idea, calm */
+  const L={wave:arm(56,128,40,160,hand(40,164)),thumbs:arm(56,128,42,158,hand(42,162)),cheer:arm(56,126,30,96,hand(26,90)),point:arm(56,128,42,158,hand(42,162)),idea:arm(56,128,34,140,bulb(30,142)),calm:arm(56,128,42,158,hand(42,162))}[p];
+  const R={wave:arm(104,126,130,98,hand(134,92)),thumbs:arm(104,128,124,140,thumb(128,136)),cheer:arm(104,126,130,96,hand(134,90)),point:arm(104,128,138,120,`<circle cx="142" cy="119" r="9" fill="url(#gYel)" stroke="${OL}" stroke-width="2.5"/><rect x="146" y="114" width="14" height="7" rx="3.5" fill="url(#gYel)" stroke="${OL}" stroke-width="2"/>`),idea:arm(104,128,124,140,thumb(128,136)),calm:arm(104,128,118,158,hand(118,162))}[p];
+  const wink=p==='thumbs';
+  const eye=(x,w)=>w?`<path d="M${x-11} ${x>80?74:74}q11-10 22 0" stroke="${OL}" stroke-width="4" fill="none" stroke-linecap="round"/>`:`<circle cx="${x}" cy="74" r="14" fill="#fff" stroke="${OL}" stroke-width="2.5"/><circle cx="${x+1}" cy="75" r="10" fill="url(#gEye)"/><circle cx="${x+1}" cy="76" r="5" fill="#13202e"/><circle cx="${x+4}" cy="71" r="3.2" fill="#fff"/><circle cx="${x-3}" cy="79" r="1.6" fill="#fff"/>`;
+  const legs=p==='cheer'?`<g transform="rotate(-12 80 168)">`:'<g>';
+  return`<svg class="jv" viewBox="0 0 170 212" aria-hidden="true">
+  <ellipse cx="82" cy="204" rx="48" ry="6" fill="#000" opacity=".13"/>
+  ${legs}<g stroke="${OL}" stroke-width="2">
+   <rect x="62" y="158" width="10" height="24" rx="4" fill="url(#gGry)"/><rect x="90" y="158" width="10" height="24" rx="4" fill="url(#gGry)"/>
+   <path d="M66 162h-6m6 6h-6m6 6h-6M94 162h6m-6 6h6m-6 6h6" stroke="#8a94a2"/>
+   <path d="M44 198c0-14 8-20 22-20h8c6 0 8 4 8 10v10Z" fill="url(#gRed)" stroke-width="2.5"/><path d="M44 198c0-8 5-12 12-12h6v12Z" fill="url(#gYel)"/>
+   <path d="M118 198c0-14-8-20-22-20h-8c-6 0-8 4-8 10v10Z" fill="url(#gRed)" stroke-width="2.5"/><path d="M118 198c0-8-5-12-12-12h-6v12Z" fill="url(#gYel)"/>
+   <rect x="42" y="196" width="42" height="5" rx="2.5" fill="#aab3bf"/><rect x="78" y="196" width="42" height="5" rx="2.5" fill="#aab3bf"/>
+  </g></g>
+  ${L}${R}
+  <rect x="52" y="116" width="58" height="46" rx="16" fill="url(#gRed)" stroke="${OL}" stroke-width="2.5"/>
+  <rect x="63" y="122" width="36" height="30" rx="9" fill="url(#gYel)" stroke="${OL}" stroke-width="2"/>
+  <circle cx="69" cy="128" r="2.4" fill="#aab3bf"/><circle cx="93" cy="128" r="2.4" fill="#aab3bf"/>
+  <rect x="70" y="108" width="22" height="12" rx="4" fill="url(#gGry)" stroke="${OL}" stroke-width="2"/>
+  <rect x="78" y="8" width="6" height="22" rx="3" fill="url(#gGry)" stroke="${OL}" stroke-width="2"/>
+  <circle cx="81" cy="9" r="7" fill="url(#gYel)" stroke="${OL}" stroke-width="2"/>
+  <circle cx="26" cy="74" r="16" fill="url(#gGry)" stroke="${OL}" stroke-width="2.5"/><circle cx="26" cy="74" r="8" fill="#c3cad3" stroke="#8a94a2" stroke-width="2"/>
+  <circle cx="136" cy="74" r="16" fill="url(#gGry)" stroke="${OL}" stroke-width="2.5"/><circle cx="136" cy="74" r="8" fill="#c3cad3" stroke="#8a94a2" stroke-width="2"/>
+  <rect x="30" y="28" width="102" height="86" rx="28" fill="url(#gRed)" stroke="${OL}" stroke-width="3"/>
+  <rect x="68" y="30" width="26" height="8" rx="4" fill="url(#gYel)" stroke="${OL}" stroke-width="1.5"/>
+  <rect x="40" y="42" width="82" height="64" rx="20" fill="url(#gYel)" stroke="${OL}" stroke-width="2.5"/>
+  <path d="M46 52q4-6 12-6" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>
+  ${eye(64,false)}${eye(98,wink)}
+  <path d="M68 89q13 15 26 0Z" fill="#7a1d1a" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/><path d="M73 94q8 5 16 0q-8-5-16 0Z" fill="#ff8a95"/><path d="M70 90h22" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="50" cy="90" rx="5" ry="3" fill="#ff8a7a" opacity=".55"/><ellipse cx="112" cy="90" rx="5" ry="3" fill="#ff8a7a" opacity=".55"/>
+ </svg>`}
+
+/* ---------- icons ---------- */
+const I={
+ learn:'<svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5Z" fill="currentColor"/><path d="M6 10.5V15c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>',
+ practice:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="3" fill="currentColor" opacity=".45"/><rect x="7" y="3" width="14" height="14" rx="3" fill="currentColor"/></svg>',
+ buddy:'<svg viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" fill="currentColor"/></svg>',
+ focus:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12 9v4l3 2M9 2h6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>',
+ tools:'<svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3" fill="currentColor"/><rect x="7" y="5" width="10" height="4" rx="1" fill="var(--bg)"/><g fill="var(--bg)"><circle cx="8.5" cy="13" r="1.3"/><circle cx="12" cy="13" r="1.3"/><circle cx="15.5" cy="13" r="1.3"/><circle cx="8.5" cy="17" r="1.3"/><circle cx="12" cy="17" r="1.3"/><circle cx="15.5" cy="17" r="1.3"/></g></svg>',
+ files:'<svg viewBox="0 0 24 24"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" fill="currentColor"/><path d="M14 2v5h5" fill="var(--bg)" opacity=".5"/><path d="M8 13h8M8 17h6" stroke="var(--bg)" stroke-width="2" stroke-linecap="round"/></svg>',
+ pdf:'<svg viewBox="0 0 40 48"><path d="M4 2h22l10 10v32a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" fill="#e8352c"/><path d="M26 2v10h10" fill="#ff9a8f"/><text x="19" y="36" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="11" fill="#fff">PDF</text></svg>',
+ star:'<svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8Z" fill="currentColor"/></svg>',
+ book:'<svg viewBox="0 0 24 24"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4ZM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6Z" fill="currentColor"/></svg>',
+ check:'<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+
+/* ---------- syllabus ---------- */
+const UNITS=[
+ {t:'Cost behavior & CVP',c:'#2a8cf0',d:'#1a68c4',l:[['cb','Cost behavior'],['cm','Contribution margin'],['be','Break-even point'],['mos','Margin of safety & leverage']]},
+ {t:'Costing systems',c:'#ff8a3d',d:'#d9661c',l:[['jo','Job order costing'],['pc','Process costing'],['abc','Activity-based costing'],['av','Absorption vs variable costing']]},
+ {t:'Standard costing',c:'#14a89a',d:'#0c8276',l:[['mv','Materials & labor variances'],['ov','Overhead variances'],['fb','Flexible budgets']]},
+ {t:'Decisions & budgeting',c:'#e8352c',d:'#b11f19',l:[['mb','Master budget'],['rc','Relevant costing'],['cap','Capital budgeting: NPV & payback'],['eoq','Inventory & EOQ']]},
+ {t:'Performance',c:'#7a5cf0',d:'#583dc9',l:[['roi','ROI & residual income'],['tp','Transfer pricing'],['bsc','Balanced scorecard']]}
+];
+const POSES=['wave','idea','thumbs','point','cheer'];
+const LESSONS=[];UNITS.forEach((u,ui)=>u.l.forEach(([id,t])=>LESSONS.push({id,t,ui})));
+const Q=(q,choices,answer,explain)=>({q,choices,answer,explain});
+const BANK={
+ cm:[Q('Price is ₱80 per unit and variable cost is ₱50 per unit. What is the contribution margin per unit?',['₱30','₱130','₱50','₱1.60'],0,'CM per unit = ₱80 − ₱50 = ₱30.'),
+  Q('Same product: price ₱80, variable cost ₱50. What is the CM ratio?',['37.5%','62.5%','30%','60%'],0,'CM ratio = ₱30 ÷ ₱80 = 37.5%.'),
+  Q('Sales ₱500,000, variable costs ₱300,000, fixed costs ₱120,000. Operating income?',['₱80,000','₱200,000','₱380,000','₱180,000'],0,'CM ₱200,000 − fixed ₱120,000 = ₱80,000.'),
+  Q('Which change increases contribution margin per unit?',['Raising the selling price','Raising fixed costs','Selling more units','Cutting fixed rent'],0,'CM per unit = price − variable cost per unit. Fixed costs and volume do not change it.'),
+  Q('Total CM is ₱200,000 and the CM ratio is 40%. What are sales?',['₱500,000','₱80,000','₱280,000','₱333,333'],0,'Sales = CM ÷ CM ratio = ₱200,000 ÷ 0.40.')],
+ be:[Q('Fixed costs ₱120,000, CM per unit ₱20. Break-even in units?',['6,000','2,400','4,000','8,000'],0,'₱120,000 ÷ ₱20 = 6,000 units.'),
+  Q('Fixed costs ₱90,000, CM ratio 30%. Break-even sales in pesos?',['₱300,000','₱27,000','₱117,000','₱128,571'],0,'₱90,000 ÷ 0.30 = ₱300,000. Dividing by 70% (the variable cost ratio) is a common trap.'),
+  Q('Fixed costs ₱120,000, CM per unit ₱20, target profit ₱40,000. Units needed?',['8,000','6,000','2,000','7,000'],0,'(₱120,000 + ₱40,000) ÷ ₱20 = 8,000 units.'),
+  Q('At the break-even point, operating income equals:',['Zero','Fixed costs','Total variable costs','Sales'],0,'At break-even, total CM exactly covers fixed costs, so profit is zero.'),
+  Q('Fixed costs rise while price and variable cost stay the same. Break-even point:',['Increases','Decreases','Stays the same','Becomes zero'],0,'More fixed costs must be covered by the same CM per unit, so more units are needed.')],
+ mv:[Q('Actual price ₱4.20/kg, standard ₱4.00/kg, 5,200 kg bought and used. Materials price variance?',['₱1,040 unfavorable','₱1,040 favorable','₱1,000 unfavorable','₱800 unfavorable'],0,'(₱4.20 − ₱4.00) × 5,200 = ₱1,040 U.'),
+  Q('Standard quantity allowed 5,000 kg, actual used 5,200 kg, standard price ₱4.00. Quantity variance?',['₱800 unfavorable','₱800 favorable','₱840 unfavorable','₱1,040 unfavorable'],0,'(5,200 − 5,000) × ₱4.00 = ₱800 U. Quantity variances use the standard price.'),
+  Q('Who is usually responsible for the materials price variance?',['Purchasing manager','Production supervisor','Sales manager','Controller'],0,'Purchasing controls the price paid; production controls quantity used.'),
+  Q('Actual hours 2,100, standard hours allowed 2,000, standard rate ₱150. Labor efficiency variance?',['₱15,000 unfavorable','₱15,000 favorable','₱10,000 unfavorable','₱300,000 unfavorable'],0,'(2,100 − 2,000) × ₱150 = ₱15,000 U.'),
+  Q('A favorable price variance with an unfavorable quantity variance may mean:',['Cheaper, lower-quality materials were bought','Workers got overtime premiums','Sales prices went up','Machines were idle'],0,'Cheap materials can cause more waste, which shows up as extra quantity used.')]
+};
+const SUBJECTS=['Cost Accounting','Strategic Cost Mgmt','Financial Mgmt','Taxation','Auditing','Management Science','Financial Accounting'];
+const CARDS=[['Contribution margin','Sales − variable costs. Per unit: price − variable cost per unit.'],['CM ratio','CM ÷ sales.'],['Break-even point (units)','Fixed costs ÷ CM per unit.'],['Margin of safety','Actual or budgeted sales − break-even sales.'],['Degree of operating leverage','Contribution margin ÷ operating income.'],['Absorption vs variable costing','Absorption puts fixed manufacturing overhead in product cost; variable costing expenses it in the period.'],['Activity-based costing','Assigns overhead to products using cost drivers of the activities they use.'],['Materials price variance','(AP − SP) × actual quantity purchased.'],['Materials quantity variance','(AQ − SQ allowed) × SP.'],['Labor efficiency variance','(AH − SH allowed) × SR.'],['ROI','Operating income ÷ average operating assets = margin × turnover.'],['Residual income','Operating income − (minimum rate × average operating assets).'],['Minimum transfer price','Variable cost + opportunity cost.'],['Relevant cost','A future cost that differs between alternatives. Sunk costs never are.'],['EOQ','√(2 × annual demand × cost per order ÷ holding cost per unit).'],['Payback period','Investment ÷ annual net cash inflow (even inflows).'],['Net present value','PV of inflows − investment. Accept if NPV ≥ 0.'],['Flexible budget','A budget adjusted to the actual activity level.']];
+const SAMPLE_DOC={id:'sample',name:'Sample: CVP analysis notes',added:'',from:1,to:2,pages:['Cost-volume-profit (CVP) analysis studies how costs and profits change with volume. It assumes selling price per unit, variable cost per unit and total fixed costs stay constant within the relevant range, and that units produced equal units sold.\nContribution margin (CM) = Sales − Variable costs. CM per unit = Price − Variable cost per unit. CM ratio = CM ÷ Sales.\nExample: Mango Bites sells jars at ₱150. Variable cost is ₱90 per jar. Monthly fixed costs are ₱48,000. CM per unit = ₱60 and CM ratio = 40%.','Break-even point in units = Fixed costs ÷ CM per unit. Mango Bites: ₱48,000 ÷ ₱60 = 800 jars. Break-even sales = Fixed costs ÷ CM ratio = ₱48,000 ÷ 0.40 = ₱120,000.\nUnits for a target profit = (Fixed costs + Target profit) ÷ CM per unit. For ₱30,000 profit: (₱48,000 + ₱30,000) ÷ ₱60 = 1,300 jars.\nMargin of safety = Actual sales − Break-even sales. If Mango Bites sells 1,000 jars (₱150,000), margin of safety = ₱30,000, or 20% of sales.\nDegree of operating leverage = CM ÷ Operating income. At 1,000 jars: CM ₱60,000 ÷ income ₱12,000 = 5. A 10% increase in sales raises income by 50%.']};
+const NOTES=["I'm so proud of you. One step closer to being a CPA.","You've got this, smart girl. Drink some water ♡","Debits on the left, my heart on your side.","Another one done! Stretch, then go get it again.","Your future self is thanking you right now."];
+
+function sample(){return{done:{cb:1,cm:1},sess:[{d:today(),m:25,s:'Cost Accounting'}],
+  tasks:[{t:'Job order costing problems 1–8',done:true},{t:'Read ch. 5: CVP analysis',done:false},{t:'Summary sheet of variances',done:false}],
+  exams:[{n:'Taxation quiz 3',d:dkey(addDays(4))},{n:'Cost Accounting midterm',d:dkey(addDays(9))}],
+  cards:CARDS.map(([q,a])=>({q,a,box:1,deck:'Mgmt Accounting'})),notes:NOTES,docs:[SAMPLE_DOC],active:''}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.done)S=sample();
+if(!S.docs){S.docs=[];S.active=''}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}};
+
+/* ---------- nav + header ---------- */
+const TABS=[['learn','Learn'],['files','My files'],['practice','Practice'],['buddy','Ask Jarvis'],['focus','Focus'],['tools','Tools']];
+$('logo').innerHTML=jarvis('wave')+'<span>Studia</span>';
+$('nav').insertAdjacentHTML('beforeend',TABS.map(([k,l])=>`<button class="tab" data-v="${k}">${I[k]}<span>${l}</span></button>`).join(''));
+$('heroBot').innerHTML=jarvis('wave');
+$('hPractice').insertAdjacentHTML('afterbegin',jarvis('idea'));
+$('hBuddy').insertAdjacentHTML('afterbegin',jarvis('wave'));
+$('hFocus').insertAdjacentHTML('afterbegin',jarvis('thumbs'));
+$('hTools').insertAdjacentHTML('afterbegin',jarvis('point'));
+$('hFiles').insertAdjacentHTML('afterbegin',jarvis('idea'));$('dropBot').innerHTML=jarvis('wave');
+$('toFiles').onclick=()=>go('files');
+function go(v){if(!TABS.some(t=>t[0]===v))v='learn';TABS.forEach(([k])=>$('v-'+k).hidden=k!==v);document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v);window.scrollTo(0,0)}
+$('nav').onclick=e=>{const b=e.target.closest('.tab');if(b)go(b.dataset.v)};
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+function daysTo(ds){const[y,m,d]=ds.split('-').map(Number);const t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(y,m-1,d)-t)/864e5)}
+const nextL=()=>LESSONS.find(l=>!S.done[l.id]);
+function renderHeader(){
+  const h=new Date().getHours(),g=h<12?'Good morning!':h<18?'Good afternoon!':'Good evening!';
+  const n=nextL(),dn=LESSONS.filter(l=>S.done[l.id]).length,mins=S.sess.filter(s=>s.d===today()).reduce((a,s)=>a+s.m,0);
+  const ex=S.exams.map(x=>({...x,left:daysTo(x.d)})).filter(x=>x.left>=0).sort((a,b)=>a.left-b.left)[0];
+  $('hi').textContent=g;
+  $('hiSub').textContent=n?`Next up: ${n.t}. Jarvis is ready when you are.`:'You finished every lesson! Pick any to review.';
+  $('cont').textContent=n?'Continue learning':'Review a lesson';
+  $('mini').innerHTML=`<span><b>${dn}</b> of ${LESSONS.length} lessons</span><span><b>${mins}</b> min focused today</span>${ex?`<span><b>${ex.left?ex.left+' days':'Today'}</b> to ${esc(ex.n)}</span>`:''}`;
+  $('rail').innerHTML=`<div class="box"><h3>Your progress</h3>${UNITS.map(u=>{const d=u.l.filter(([id])=>S.done[id]).length;return`<div style="margin:10px 0"><div class="row" style="justify-content:space-between"><span style="font-size:15px">${esc(u.t)}</span><span class="muted">${d}/${u.l.length}</span></div><div style="height:12px;border-radius:7px;background:var(--line);overflow:hidden;margin-top:4px"><i style="display:block;height:100%;width:${d/u.l.length*100}%;background:${u.c};border-radius:7px"></i></div></div>`}).join('')}</div>
+   ${ex?`<div class="box"><h3>Next exam</h3><div class="exam" style="border:0"><span class="d">${ex.left?ex.left+'d':'Today'}</span><span>${esc(ex.n)}</span></div></div>`:''}
+   <div class="box" style="display:flex;gap:10px;align-items:center">${jarvis('idea').replace('class="jv"','class="jv" style="width:64px;height:80px;flex:none"')}<p style="margin:0;font-size:15px">Upload a PDF in <b>My files</b> and I’ll explain it, quiz you and make flashcards from it.</p></div>`;
+}
+$('cont').onclick=()=>{const n=nextL()||LESSONS[0];openLesson(n.id)};
+
+/* ---------- path ---------- */
+const OFF=[0,46,64,46,0,-46,-64,-46];
+function renderPath(){
+  const n=nextL(),nx=n&&n.id;let k=0;
+  $('path').innerHTML=UNITS.map((u,ui)=>{const dn=u.l.filter(([id])=>S.done[id]).length;
+    return`<div class="unit" style="--c:${u.c};--d:${u.d}"><div><b>Unit ${ui+1}</b><span>${esc(u.t)}</span></div><em>${dn}/${u.l.length}</em></div>
+    <div class="trail" style="--c:${u.c};--d:${u.d}">${jarvis(POSES[ui%POSES.length]).replace('class="jv"',`class="jv" style="${ui%2?'left':'right'}:2%"`)}
+    ${u.l.map(([id,t])=>{const o=OFF[k++%8],cls=S.done[id]?'done':id===nx?'next':'todo';
+      return`<div class="node ${cls}" style="transform:translateX(${o}px)">${id===nx?'<span class="go">Start</span>':''}<button class="dot" data-l="${id}" aria-label="${esc(t)}">${S.done[id]?I.check:id===nx?I.star:I.book}</button><small>${esc(t)}</small></div>`}).join('')}</div>`}).join('');
+}
+$('path').onclick=e=>{const b=e.target.closest('[data-l]');if(b)openLesson(b.dataset.l)};
+
+/* ---------- Claude ---------- */
+let ai=null,canImg=false;
+async function makeQs(topic,mat){
+  const prompt=`Write a 6-question multiple-choice lesson for a BS Management Accounting student in the Philippines.\nTopic: ${topic}\nStart with one or two concept questions, then short computational problems using ₱ figures with one exact correct answer. Work out every computation carefully and double-check it. Each question has exactly 4 choices and exactly one is correct; wrong choices are the mistakes students really make. Keep each question under 45 words.${mat?`\nBase every question only on the study material below, and put the page in each explanation, like (p. 4). Use computations only where the material has them.\n<material>\n${mat}\n</material>`:''}\nReturn only JSON: {"questions":[{"q":"question","choices":["","","",""],"answer":0,"explain":"one or two sentences with the computation"}]} where answer is the index of the correct choice.`;
+  const opts={modelTier:'default',cache:false};
+  const d=typeof ai.json==='function'?await ai.json(prompt,opts):JSON.parse((await ai(prompt,opts)).text);
+  const qs=(d&&d.questions||[]).filter(q=>q&&typeof q.q==='string'&&Array.isArray(q.choices)&&q.choices.length===4&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<4);
+  if(!qs.length)throw new Error('empty');return qs}
+
+/* ---------- lesson ---------- */
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const prep=qs=>qs.map(q=>{const right=String(q.choices[q.answer]),ch=shuffle(q.choices.map(String));return{q:String(q.q),choices:ch,answer:ch.indexOf(right),explain:String(q.explain||''),miss:false}});
+let les=null;
+function closeLesson(){$('L').hidden=true;document.body.style.overflow='';les=null;renderAll()}
+$('lx').onclick=closeLesson;
+async function openLesson(id,src){
+  const L=src?{t:src.title,ui:0}:LESSONS.find(l=>l.id===id);
+  $('L').hidden=false;document.body.style.overflow='hidden';les=null;
+  $('lprog').style.width='0';$('lcount').textContent='';$('lfoot').className='lfoot';$('lfoot').innerHTML='';
+  $('lbody').innerHTML=`<div class="end">${jarvis('idea')}<h2 style="color:var(--pri)">${esc(L.t)}</h2><p class="muted">Jarvis is preparing your lesson…</p><div class="spin"><i></i><i></i><i></i></div></div>`;
+  let qs=null;
+  if(ai){try{qs=src?await makeQs(src.title,src.mat):await makeQs(UNITS[L.ui].t+': '+L.t)}catch(e){}}
+  if($('L').hidden)return;
+  if(!qs&&BANK[id])qs=BANK[id];
+  if(!qs){$('lbody').innerHTML=`<div class="end">${jarvis('calm')}<h2>Can't make this lesson right now</h2><p>${ai?'Something went wrong. Try again in a minute.':src?'Quizzes from your files are written with Claude, so this page needs to be open on claude.ai while signed in.':'New lessons are written with Claude, so this page needs to be open on claude.ai while signed in. “Contribution margin”, “Break-even point” and “Materials & labor variances” work anywhere.'}</p></div>`;
+    $('lfoot').innerHTML='<div class="fin"><span></span><button class="btn" id="lback">Back to lessons</button></div>';$('lback').onclick=closeLesson;return}
+  const list=prep(qs);les={id,src,title:L.t,queue:list.slice(),total:list.length,done:0,first:0,pick:null,checked:false,all:list};
+  renderQ();
+}
+function renderQ(){
+  const q=les.queue[0];les.pick=null;les.checked=false;
+  $('lprog').style.width=(les.done/les.total*100)+'%';$('lcount').textContent=`${les.done}/${les.total}`;
+  $('lbody').innerHTML=`<p class="kicker">${q.miss?'Let’s try this one again':esc(les.title)}</p><div class="say">${jarvis('point')}<div class="bubble">${esc(q.q)}</div></div>
+   <div class="opts">${q.choices.map((c,i)=>`<button class="opt" data-o="${i}"><kbd>${i+1}</kbd><span>${esc(c)}</span></button>`).join('')}</div>`;
+  $('lfoot').className='lfoot';$('lfoot').innerHTML='<div class="fin"><button class="btn ghost" id="lskip">Show answer</button><button class="btn okb" id="lcheck" disabled>Check</button></div>';
+  $('lcheck').onclick=check;$('lskip').onclick=()=>{les.pick=-1;check()};
+}
+$('lbody').onclick=e=>{const b=e.target.closest('.opt');if(!b||!les||les.checked)return;les.pick=+b.dataset.o;document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',o===b));$('lcheck').disabled=false};
+function check(){
+  const q=les.queue[0],ok=les.pick===q.answer;les.checked=true;
+  document.querySelectorAll('.opt').forEach((o,i)=>{o.classList.remove('sel');if(i===q.answer)o.classList.add('right');else if(i===les.pick)o.classList.add('wrong');o.disabled=true});
+  les.queue.shift();
+  if(ok){les.done++;if(!q.miss)les.first++}else if(!q.miss){q.miss=true;les.queue.push(q)}else les.done++;
+  $('lprog').style.width=(les.done/les.total*100)+'%';$('lcount').textContent=`${les.done}/${les.total}`;
+  const sv=document.querySelector('.say .jv');if(sv&&ok){sv.outerHTML=jarvis('thumbs');document.querySelector('.say .jv').classList.add('hopper')}
+  const praise=['Nice!','Great job!','Correct!','You got it!','Excellent!'][Math.floor(Math.random()*5)];
+  $('lfoot').className='lfoot '+(ok?'ok':'bad');
+  $('lfoot').innerHTML=`<div class="fin"><div class="fb"><h3>${ok?praise:'Correct answer: '+esc(q.choices[q.answer])}</h3><p>${esc(q.explain)}</p>${ok?'':'<p class="muted" style="margin-top:4px">It will come back at the end.</p><button class="btn sm ghost" id="lwhy" style="margin-top:10px">Ask Jarvis why</button>'}</div><button class="btn ${ok?'okb':'badb'}" id="lnext">Continue</button></div>`;
+  $('lnext').onclick=next;$('lnext').focus();
+  if($('lwhy'))$('lwhy').onclick=()=>{const t=`Explain this question to me step by step: "${q.q}" The correct answer is "${q.choices[q.answer]}".${les.pick>=0?` I picked "${q.choices[les.pick]}".`:''}`;closeLesson();go('buddy');ask(t)};
+}
+function next(){if(!les.queue.length)return finish();renderQ()}
+function finish(){
+  const missed=les.all.filter(q=>q.miss);
+  missed.forEach(q=>{if(!S.cards.some(c=>c.q===q.q))S.cards.push({q:q.q,a:q.choices[q.answer]+'. '+q.explain,box:1,deck:les.src?les.src.title+' (mistakes)':'Lesson mistakes'})});
+  if(!les.src)S.done[les.id]=1;save();
+  const acc=Math.round(les.first/les.total*100);
+  $('lprog').style.width='100%';$('lcount').textContent=`${les.total}/${les.total}`;
+  const note=S.notes.length?S.notes[Math.floor(Math.random()*S.notes.length)]:'';
+  $('lbody').innerHTML=`<div class="end">${jarvis('cheer').replace('class="jv"','class="jv hopper"')}<h2>Lesson complete!</h2><div class="tiles"><div class="tile" style="--c:var(--ok)"><b>First try</b><span>${les.first} of ${les.total}</span></div><div class="tile" style="--c:var(--pri)"><b>Accuracy</b><span>${acc}%</span></div></div>${note?`<p style="margin-top:22px;font-size:19px">“${esc(note)}”</p>`:''}${missed.length?`<p class="muted">${missed.length} question${missed.length>1?'s':''} saved to Practice so you can review ${missed.length>1?'them':'it'}.</p>`:''}</div>`;
+  $('lfoot').className='lfoot';
+  $('lfoot').innerHTML=`<div class="fin"><button class="btn ghost" id="lagain">Do it again</button><button class="btn" id="ldone">Continue</button></div>`;
+  const id=les.id,src=les.src;$('ldone').onclick=closeLesson;$('lagain').onclick=()=>openLesson(id,src);
+}
+document.addEventListener('keydown',e=>{if(!les||$('L').hidden)return;
+  if(!les.checked&&/^[1-4]$/.test(e.key)){const b=document.querySelector(`.opt[data-o="${+e.key-1}"]`);if(b)b.click()}
+  else if(e.key==='Enter'){const b=$('lnext')||(!$('lcheck')?.disabled&&$('lcheck'));if(b){e.preventDefault();b.click()}}
+  else if(e.key==='Escape')closeLesson()});
+
+/* ---------- practice ---------- */
+let cur=null,flipped=false;
+function renderDecks(){const v=$('deck').value;const ds=[...new Set(S.cards.map(c=>c.deck))];$('deck').innerHTML=ds.map(d=>`<option>${esc(d)}</option>`).join('');if(ds.includes(v))$('deck').value=v}
+function pick(){const pool=S.cards.filter(c=>c.deck===$('deck').value);if(!pool.length){cur=null;renderCard();return}
+  const w=pool.map(c=>c.box===1?6:c.box===2?3:1),sum=w.reduce((a,b)=>a+b,0);
+  const one=()=>{let r=Math.random()*sum;return pool.find((c,i)=>(r-=w[i])<0)||pool[0]};
+  let n=one();for(let k=0;k<6&&n===cur&&pool.length>1;k++)n=one();cur=n;flipped=false;renderCard()}
+function renderCard(){const pool=S.cards.filter(c=>c.deck===$('deck').value);
+  $('fcCount').textContent=`${pool.filter(c=>c.box===3).length} of ${pool.length} learned`;
+  $('fc').innerHTML=cur?`<div class="q">${esc(cur.q)}</div>${flipped?`<div class="a">${esc(cur.a)}</div>`:'<p class="muted">Tap to flip</p>'}${jarvis(flipped?'thumbs':'idea')}`:'<p class="muted">No cards here yet.</p>'}
+const flip=()=>{flipped=!flipped;renderCard()};
+$('fc').onclick=flip;$('fc').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}};
+$('good').onclick=()=>{if(cur){cur.box=Math.min(3,cur.box+1);save()}pick()};
+$('again').onclick=()=>{if(cur){cur.box=1;save()}pick()};
+$('skip').onclick=pick;$('deck').onchange=pick;
+$('cardForm').onsubmit=e=>{e.preventDefault();const q=$('cQ').value.trim(),a=$('cA').value.trim();if(!q||!a)return;S.cards.push({q,a,box:1,deck:$('deck').value||'My cards'});$('cQ').value='';$('cA').value='';save();renderCard()};
+
+/* ---------- Ask Jarvis ---------- */
+const BUDDY=`You are Jarvis, a cheerful, patient robot study assistant for a BS Management Accounting student in the Philippines. Teach like a great tutor: explain step by step in plain words, use a small worked example with peso (₱) figures, point out common exam traps, and end with one quick check-your-understanding question. If she shares a solution, check each step and say exactly where it went wrong and why. If she shares a photo of notes or a problem, read it and work from it. You can also help her plan study time and stay motivated. Keep replies under about 250 words unless she asks for more. Format: short paragraphs, **bold** for key terms, "- " bullets, "1. " numbered steps. No tables, headings or LaTeX; write formulas inline, like CM = Sales − Variable costs.`;
+function md(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').split(/\n{2,}/).map(p=>{const ls=p.split('\n').filter(l=>l.trim());
+  if(ls.length&&ls.every(l=>/^\s*[-*•]\s/.test(l)))return'<ul>'+ls.map(l=>'<li>'+l.replace(/^\s*[-*•]\s/,'')+'</li>').join('')+'</ul>';
+  if(ls.length&&ls.every(l=>/^\s*\d+[.)]\s/.test(l)))return'<ol>'+ls.map(l=>'<li>'+l.replace(/^\s*\d+[.)]\s/,'')+'</li>').join('')+'</ol>';
+  return'<p>'+ls.join('<br>')+'</p>'}).join('')}
+const activeDoc=()=>S.docs.find(d=>d.id===S.active);
+function material(d){let t='',note='';const a=Math.max(1,d.from||1),b=Math.min(d.pages.length,d.to||d.pages.length);for(let i=a;i<=b;i++){const add=`[Page ${i}]\n${d.pages[i-1]}\n\n`;if((t+add).length>60000){note=`Pages ${a}–${i-1} fit. Choose a page range for the rest.`;break}t+=add}return{text:t,note}}
+let busy=null,msgs=[],photo=null;const chat=$('chat');
+function bubble(role,text){const r=document.createElement('div');r.className='mr';if(role==='user')r.style.alignSelf='flex-end';
+  r.innerHTML=(role==='user'?'':jarvis('calm'))+`<div class="msg${role==='user'?' me':''}"></div>`;const m=r.querySelector('.msg');m.innerHTML=md(text);chat.appendChild(r);chat.scrollTop=chat.scrollHeight;return m}
+function intro(){chat.innerHTML='';const d=activeDoc();if(d){bubble('assistant',`I've read **${d.name}** (${d.pages.length} page${d.pages.length>1?'s':''}). Ask me anything about it, or tap a button below to start.`);renderChips();return}renderChips();bubble('assistant',"Hi! I'm **Jarvis**, your study assistant. Ask me to explain a topic, walk through a problem, or check your solution step by step. You can send a photo of your notes too.\n\nTry: **\"Explain absorption vs variable costing with an example.\"**")}
+const CHIPS=[['Explain more simply','Can you explain that more simply?'],['Worked example','Give me another worked example with different numbers.'],['Exam traps','What are the common exam traps on this topic?'],['Quiz me','Ask me one practice question on this, then wait for my answer.'],['Plan my study day','Help me plan a realistic study schedule for today.']];
+const DCHIPS=[['Summarize it','Summarize this material as a reviewer: the main ideas, key terms, and every formula with what it is for. Cite page numbers.'],['Explain the hardest part','What is the hardest part of this material? Explain it step by step with an example.'],['Key formulas','List every formula in this material, what each is for, and a one-line example.'],['Quiz me','Ask me one practice question from this material, then wait for my answer.'],['Explain more simply','Can you explain that more simply?']];
+let chipSet=CHIPS;
+function renderChips(){chipSet=activeDoc()?DCHIPS:CHIPS;$('chips').innerHTML=chipSet.map((c,i)=>`<button type="button" class="chip" data-c="${i}">${esc(c[0])}</button>`).join('')}
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=chipSet[+b.dataset.c];if(msgs.length||activeDoc()||+b.dataset.c===4)ask(c[1]);else{$('askIn').value='Explain standard costing variances. '+c[1];$('askIn').focus()}};
+async function ask(text){
+  if(!ai||busy||!text.trim())return;
+  msgs.push({role:'user',content:text});bubble('user',text+(photo?'\n\n(photo attached)':''));
+  const out=bubble('assistant','Thinking…');busy=new AbortController();$('askBtn').textContent='Stop';
+  const d=activeDoc(),ctx=d?`\n\nShe is studying from her file "${d.name}". It is below between <material> tags. Base your explanations on it and cite pages like (p. 4). If something is not in the material, say so, then explain from general knowledge.\n<material>\n${material(d).text}\n</material>`:'';
+  const input=msgs.map((m,i)=>i===0?{role:'user',content:BUDDY+ctx+'\n\nStudent: '+m.content}:m);
+  const opts={signal:busy.signal,modelTier:'default',cache:false,onText:({text:t})=>{out.innerHTML=md(t);chat.scrollTop=chat.scrollHeight}};
+  if(photo&&canImg)opts.images=[photo];
+  try{const r=await ai(input,opts);out.innerHTML=md(r.text);msgs.push({role:'assistant',content:r.text})}
+  catch(e){const part=e&&e.text;if(part){out.innerHTML=md(part);msgs.push({role:'assistant',content:part})}
+    else{msgs.pop();out.innerHTML=md(e&&e.code==='needs_key'?'Enter the access code in the box that just opened, then ask again.':e&&e.code==='rate_limited'?'I need a short breather. Try again in a minute.':e&&e.code==='not_granted'?'I need permission to use Claude on this page.':busy&&busy.signal.aborted?'Stopped.':'Something went wrong. Please try again.')}}
+  finally{busy=null;$('askBtn').textContent='Ask';photo=null;$('photo').value='';$('photoName').textContent=''}
+}
+$('askForm').onsubmit=e=>{e.preventDefault();if(busy){busy.abort();return}const v=$('askIn').value;if(!v.trim())return;$('askIn').value='';ask(v)};
+$('askIn').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('askForm').requestSubmit()}};
+$('clearChat').onclick=()=>{if(busy)busy.abort();msgs=[];intro()};
+function renderDocSel(){$('docSel').innerHTML='<option value="">General questions (no file)</option>'+S.docs.map(d=>`<option value="${esc(d.id)}">${esc(d.name)}</option>`).join('');$('docSel').value=activeDoc()?S.active:''}
+$('docSel').onchange=()=>{S.active=$('docSel').value;save();if(busy)busy.abort();msgs=[];intro();renderDocs()};
+renderDocSel();intro();
+
+/* ---------- my files (PDF) ---------- */
+const CDN='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+const loadScript=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('load'));document.head.appendChild(s)});
+let pdfjs=null;
+async function getPdfJs(){if(pdfjs)return pdfjs;await loadScript(CDN+'pdf.min.js');await loadScript(CDN+'pdf.worker.min.js');
+  if(!window.pdfjsWorker)window.pdfjsWorker=window['pdfjs-dist/build/pdf.worker'];
+  pdfjs=window['pdfjs-dist/build/pdf'];pdfjs.GlobalWorkerOptions.workerSrc=CDN+'pdf.worker.min.js';return pdfjs}
+const dmsg=t=>$('dropMsg').textContent=t;
+const DEFMSG=$('dropMsg').textContent;
+let reading=false;
+async function readFile(file){
+  if(reading||!file)return;reading=true;$('drop').classList.add('over');
+  try{
+    let pages=[];
+    if(/\.txt$/i.test(file.name)||file.type==='text/plain'){const t=await file.text();for(let i=0;i<t.length;i+=3000)pages.push(t.slice(i,i+3000));}
+    else{
+      dmsg('Opening your PDF…');const lib=await getPdfJs();
+      const doc=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+      for(let i=1;i<=doc.numPages;i++){const tc=await (await doc.getPage(i)).getTextContent();pages.push(tc.items.map(t=>t.str+(t.hasEOL?'\n':' ')).join('').replace(/[ \t]+/g,' ').trim());dmsg(`Reading page ${i} of ${doc.numPages}…`)}
+      const scanned=pages.map((t,i)=>t.length<40?i:-1).filter(i=>i>=0).slice(0,30);
+      if(scanned.length&&ai&&canImg){
+        for(let k=0;k<scanned.length;k+=3){const batch=scanned.slice(k,k+3),imgs=[];
+          dmsg(`Jarvis is reading scanned page${batch.length>1?'s':''} ${batch.map(i=>i+1).join(', ')}…`);
+          for(const i of batch){const pg=await doc.getPage(i+1),vp=pg.getViewport({scale:1.6}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;imgs.push(await new Promise(r=>c.toBlob(r,'image/jpeg',.82)))}
+          try{const r=await ai(`These are scanned pages ${batch.map(i=>i+1).join(', ')} of a student's study material, in order. Transcribe all the text on each page accurately, including numbers, tables (as plain lines) and formulas. Start each page with a line "=== Page N ===" using the page numbers given.`,{images:imgs,modelTier:'default',cache:false});
+            const parts=r.text.split(/=+\s*Page\s+(\d+)\s*=+/i);if(parts.length>2){for(let j=1;j<parts.length;j+=2){const n=+parts[j]-1;if(n>=0&&n<pages.length)pages[n]=parts[j+1].trim()}}else if(batch.length===1)pages[batch[0]]=r.text.trim()}catch(e){}}
+      }
+    }
+    const filled=pages.filter(t=>t.length>=40).length;
+    if(!filled){dmsg(ai&&canImg?"I couldn't read any text in that file. Try a clearer copy.":"That PDF looks scanned (pictures of pages). Open this page on claude.ai so Jarvis can read scanned pages, or try a PDF with selectable text.");return}
+    const d={id:Date.now().toString(36),name:file.name.replace(/\.(pdf|txt)$/i,''),added:today(),from:1,to:pages.length,pages};
+    S.docs=S.docs.filter(x=>x.id!=='sample');S.docs.unshift(d);S.active=d.id;
+    dmsg(save()?`Done! I read ${pages.length} page${pages.length>1?'s':''}. What should we do with it?`:`I read it, but it's too big to keep after you close the page. It works until then.`);
+    renderDocs();renderDocSel();msgs=[];intro();
+  }catch(e){dmsg("Sorry, I couldn't open that file. Check your internet connection, or try another PDF.")}
+  finally{reading=false;$('drop').classList.remove('over');$('pdfIn').value='';setTimeout(()=>{if(!reading)dmsg(DEFMSG)},9000)}
+}
+$('pdfIn').onchange=e=>readFile(e.target.files[0]);
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('over')};
+$('drop').ondragleave=()=>$('drop').classList.remove('over');
+$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');readFile(e.dataTransfer.files[0])};
+function renderDocs(){
+  $('docs').innerHTML=S.docs.length?S.docs.map(d=>{const m=material(d);return`<div class="doc ${d.id===S.active?'on':''}" data-id="${esc(d.id)}">
+   <div class="dtop">${I.pdf}<div><b>${esc(d.name)}</b><span class="muted">${d.pages.length} page${d.pages.length>1?'s':''}${d.id===S.active?' · Jarvis is studying this one':''}</span></div></div>
+   <div class="range">Use pages <input type="number" min="1" max="${d.pages.length}" value="${d.from}" data-f="from" aria-label="From page"> to <input type="number" min="1" max="${d.pages.length}" value="${d.to}" data-f="to" aria-label="To page">${m.note?`<span>${esc(m.note)}</span>`:''}</div>
+   <div class="row"><button class="btn sm" data-act="chat">Ask Jarvis about it</button><button class="btn sm okb" data-act="quiz">Quiz me</button><button class="btn sm ghost" data-act="sum">Summarize</button><button class="btn sm ghost" data-act="cards">Make flashcards</button><button class="btn sm ghost" data-act="del">Remove</button></div></div>`}).join(''):'<p class="muted">No files yet. Upload your first PDF above.</p>';
+}
+$('docs').onchange=e=>{const f=e.target.dataset.f;if(!f)return;const d=S.docs.find(x=>x.id===e.target.closest('.doc').dataset.id);let v=Math.round(+e.target.value)||1;v=Math.max(1,Math.min(d.pages.length,v));d[f]=v;if(d.from>d.to){if(f==='from')d.to=v;else d.from=v}save();renderDocs()};
+$('docs').onclick=async e=>{const b=e.target.closest('[data-act]');if(!b)return;const d=S.docs.find(x=>x.id===b.closest('.doc').dataset.id);const act=b.dataset.act;
+  if(act==='del'){if(b.dataset.sure){S.docs=S.docs.filter(x=>x!==d);if(S.active===d.id)S.active='';save();renderDocs();renderDocSel();msgs=[];intro()}else{b.dataset.sure=1;b.textContent='Tap again to remove'}return}
+  if(act==='quiz')return openLesson('doc-'+d.id,{title:d.name,mat:material(d).text});
+  S.active=d.id;save();renderDocSel();renderDocs();
+  if(act==='chat'){if(busy)busy.abort();msgs=[];intro();go('buddy');return}
+  if(act==='sum'){if(busy)busy.abort();msgs=[];intro();go('buddy');ask(DCHIPS[0][1]);return}
+  if(act==='cards'){if(!ai){b.textContent='Needs claude.ai';return}b.disabled=true;b.textContent='Making cards…';
+    try{const prompt=`Make 12 to 15 flashcards from this study material for a BS Management Accounting student. Cover the key terms, every formula and the most testable facts. Front: a term or short question. Back: a clear answer under 30 words, with the page like (p. 4).\n<material>\n${material(d).text}\n</material>\nReturn only JSON: {"cards":[{"q":"front","a":"back"}]}`;
+      const o={modelTier:'default',cache:false};const r=typeof ai.json==='function'?await ai.json(prompt,o):JSON.parse((await ai(prompt,o)).text);
+      const cs=(r&&r.cards||[]).filter(c=>c&&c.q&&c.a);if(!cs.length)throw 0;
+      cs.forEach(c=>S.cards.push({q:String(c.q),a:String(c.a),box:1,deck:d.name}));save();renderDecks();$('deck').value=d.name;pick();go('practice')}
+    catch(err){b.disabled=false;b.textContent='Try again';return}
+    b.disabled=false;b.textContent='Make flashcards'}};
+$('photo').onchange=e=>{photo=e.target.files[0]||null;$('photoName').textContent=photo?photo.name:''};
+
+/* ---------- focus ---------- */
+const MODES=[['Focus',25],['Break',5],['Long break',15]];
+let mode=0,total=1500,left=1500,endAt=0,tick=null,actx=null;
+$('modes').innerHTML=MODES.map((m,i)=>`<button class="btn sm ${i?'ghost':''}" data-i="${i}">${m[0]} ${m[1]}m</button>`).join('');
+$('subj').innerHTML=SUBJECTS.map(s=>`<option>${esc(s)}</option>`).join('');
+function show(){const m=Math.floor(left/60),s=left%60;$('clock').textContent=pad(m)+':'+pad(s);$('arc').style.strokeDashoffset=String(552.9*(1-left/total));$('arc').setAttribute('stroke',mode?'var(--ok)':'var(--pri)');$('clockSub').textContent=MODES[mode][0]+(tick?' · running':'')}
+function stop(){clearInterval(tick);tick=null;$('start').textContent='Start'}
+function setMode(i){stop();mode=i;total=left=MODES[i][1]*60;document.querySelectorAll('#modes button').forEach((b,j)=>b.classList.toggle('ghost',j!==i));show()}
+function chime(){try{actx=actx||new AudioContext();[0,.2,.4].forEach((t,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=[660,880,990][i];g.gain.setValueAtTime(.15,actx.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+t+.5);o.connect(g);g.connect(actx.destination);o.start(actx.currentTime+t);o.stop(actx.currentTime+t+.5)})}catch(e){}}
+function popNote(){if(!S.notes.length)return;$('noteFace').innerHTML=jarvis('cheer');$('noteTxt').textContent=S.notes[Math.floor(Math.random()*S.notes.length)];$('note').hidden=false}
+function finishBlock(){stop();chime();if(mode===0){S.sess.push({d:today(),m:25,s:$('subj').value});save();renderHeader();popNote();setMode(1)}else setMode(0)}
+$('start').onclick=()=>{try{actx=actx||new AudioContext();actx.resume()}catch(e){}if(tick){stop();show();return}endAt=Date.now()+left*1000;$('start').textContent='Pause';tick=setInterval(()=>{left=Math.max(0,Math.round((endAt-Date.now())/1000));show();if(!left)finishBlock()},500);show()};
+$('reset').onclick=()=>setMode(mode);
+$('modes').onclick=e=>{const b=e.target.closest('button');if(b)setMode(+b.dataset.i)};
+$('noteOk').onclick=()=>$('note').hidden=true;
+function renderTasks(){$('tasks').innerHTML=S.tasks.length?S.tasks.map((t,i)=>`<li class="${t.done?'done':''}"><label><input type="checkbox" data-i="${i}" ${t.done?'checked':''}><span class="txt">${esc(t.t)}</span></label><button class="del" data-del="${i}" aria-label="Delete task">×</button></li>`).join(''):'<li class="muted">No tasks yet.</li>'}
+$('tasks').onchange=e=>{const i=e.target.dataset.i;if(i!=null){S.tasks[i].done=e.target.checked;save();renderTasks()}};
+$('tasks').onclick=e=>{const i=e.target.dataset.del;if(i!=null){S.tasks.splice(i,1);save();renderTasks()}};
+$('taskForm').onsubmit=e=>{e.preventDefault();const v=$('taskIn').value.trim();if(!v)return;S.tasks.push({t:v,done:false});$('taskIn').value='';save();renderTasks()};
+function renderExams(){const ex=S.exams.map((x,i)=>({...x,i,left:daysTo(x.d)})).filter(x=>x.left>=0).sort((a,b)=>a.left-b.left);
+  $('exams').innerHTML=ex.length?ex.map(x=>`<div class="exam"><span class="d">${x.left?x.left+'d':'Today'}</span><span>${esc(x.n)}<small>${new Date(x.d+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}</small></span><button class="del" data-del="${x.i}" aria-label="Delete exam">×</button></div>`).join(''):'<p class="muted">No exams added.</p>'}
+$('exams').onclick=e=>{const i=e.target.dataset.del;if(i!=null){S.exams.splice(i,1);save();renderExams();renderHeader()}};
+$('examForm').onsubmit=e=>{e.preventDefault();const n=$('examName').value.trim(),d=$('examDate').value;if(!n||!d)return;S.exams.push({n,d});$('examName').value='';$('examDate').value='';save();renderExams();renderHeader()};
+
+/* ---------- tools ---------- */
+const peso=n=>isFinite(n)?'₱'+n.toLocaleString(undefined,{maximumFractionDigits:2}):'—';
+const num=n=>isFinite(n)?n.toLocaleString(undefined,{maximumFractionDigits:2}):'—';
+const CALCS={
+ 'Break-even':{f:[['fc','Fixed costs',120000],['p','Selling price / unit',50],['vc','Variable cost / unit',30],['tp','Target profit',40000],['as','Actual sales units',9000]],
+  run:v=>{const cm=v.p-v.vc,be=v.fc/cm,mos=(v.as-be)*v.p;return`<b>${num(Math.ceil(be))} units</b><p>Break-even sales: ${peso(be*v.p)}</p><p>For target profit: ${num(Math.ceil((v.fc+v.tp)/cm))} units</p><p>Margin of safety: ${peso(mos)} (${num(mos/(v.as*v.p)*100)}%)</p><p class="muted">CM/unit ${peso(cm)}, CM ratio ${num(cm/v.p*100)}%</p>`}},
+ 'Variances':{f:[['ap','Actual price / unit',4.2],['sp','Standard price / unit',4],['aq','Actual quantity used',5200],['sq','Standard qty allowed',5000]],
+  run:v=>{const pv=(v.ap-v.sp)*v.aq,qv=(v.aq-v.sq)*v.sp,l=x=>`${peso(Math.abs(x))} ${x>0?'U':x<0?'F':''}`;return`<b>${l(pv+qv)}</b><p>Price variance: ${l(pv)}</p><p>Quantity variance: ${l(qv)}</p><p class="muted">Price = (AP − SP) × AQ. Quantity = (AQ − SQ) × SP.</p>`}},
+ 'ROI / RI':{f:[['oi','Operating income',90000],['oa','Avg operating assets',600000],['s','Sales',1200000],['r','Minimum rate (%)',12]],
+  run:v=>`<b>${num(v.oi/v.oa*100)}% ROI</b><p>Residual income: ${peso(v.oi-v.r/100*v.oa)}</p><p>Margin ${num(v.oi/v.s*100)}% × turnover ${num(v.s/v.oa)}</p>`},
+ 'EOQ':{f:[['d','Annual demand (units)',12000],['o','Cost per order',150],['h','Holding cost / unit / yr',4]],
+  run:v=>{const q=Math.sqrt(2*v.d*v.o/v.h),n=v.d/q;return`<b>${num(Math.round(q))} units</b><p>Orders per year: ${num(n)}</p><p>Ordering + holding: ${peso(n*v.o+q/2*v.h)}</p>`}}
+};
+let ck='Break-even';
+function renderCalc(){$('calcTabs').innerHTML=Object.keys(CALCS).map(k=>`<button class="btn sm ${k===ck?'':'ghost'}" data-k="${esc(k)}">${esc(k)}</button>`).join('');
+  $('calcIn').innerHTML=CALCS[ck].f.map(([id,l,d])=>`<label for="c_${id}">${esc(l)}<input id="c_${id}" type="number" step="any" inputmode="decimal" value="${d}"></label>`).join('');runCalc()}
+function runCalc(){const v={};CALCS[ck].f.forEach(([id])=>v[id]=parseFloat($('c_'+id).value)||0);$('calcOut').innerHTML=CALCS[ck].run(v)}
+$('calcTabs').onclick=e=>{const b=e.target.closest('button');if(b){ck=b.dataset.k;renderCalc()}};
+$('calcIn').oninput=runCalc;
+$('notesIn').value=S.notes.join('\n');
+$('saveNotes').onclick=()=>{S.notes=$('notesIn').value.split('\n').map(s=>s.trim()).filter(Boolean);save();$('saved').textContent='Saved.';setTimeout(()=>$('saved').textContent='',2000)};
+$('resetAll').onclick=()=>{S.done={};S.tasks=[];S.exams=[];S.sess=[];save();renderAll()};
+
+function renderAll(){renderDocs();renderHeader();renderPath();renderTasks();renderExams();renderDecks();pick()}
+renderAll();renderCalc();show();go(location.hash.slice(1)||'learn');
+function apiAI(){
+  const key=()=>{try{return localStorage.getItem('jarvisKey')||''}catch(e){return ''}};
+  async function b64(blob){let src=blob;try{const bmp=await createImageBitmap(blob),sc=Math.min(1,1600/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);src=await new Promise(r=>c.toBlob(r,'image/jpeg',.85))}catch(e){}
+    const url=await new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=j;f.readAsDataURL(src)});return{type:src.type||'image/jpeg',data:String(url).split(',')[1]}}
+  async function call(input,opts={},json=false){
+    const messages=typeof input==='string'?[{role:'user',content:input}]:input;
+    const images=opts.images?await Promise.all(opts.images.map(b64)):[];
+    const r=await fetch('/api/claude',{method:'POST',headers:{'content-type':'application/json','x-app-key':key()},body:JSON.stringify({messages,images,json}),signal:opts.signal});
+    if(r.status===401){showKey();throw{code:'needs_key'}}
+    if(r.status===429)throw{code:'rate_limited'};
+    if(!r.ok)throw{code:'server'};
+    const d=await r.json();if(opts.onText)opts.onText({text:d.text});return{text:String(d.text||'')}}
+  const f=(i,o)=>call(i,o);
+  f.json=async(i,o)=>{const t=(await call(i,o,true)).text;return JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))};
+  f.limits=async()=>({images:true});return f}
+function showKey(){$('keyFace').innerHTML=jarvis('wave');$('keyBox').hidden=false;$('keyIn').focus()}
+$('keyForm').onsubmit=e=>{e.preventDefault();try{localStorage.setItem('jarvisKey',$('keyIn').value.trim())}catch(err){}$('keyBox').hidden=true};
+(async()=>{const c=window.claude;
+  if(!c||!c.use){ai=apiAI();canImg=true;$('photoLbl').hidden=false;try{if(!localStorage.getItem('jarvisKey'))showKey()}catch(e){}return}
+  try{ai=await c.use('sample')}catch(e){ai=null}
+  if(!ai){$('bOff').hidden=false;$('askBtn').disabled=true;return}
+  try{const l=await ai.limits();canImg=!!(l&&l.images)}catch(e){}
+  $('photoLbl').hidden=!canImg})();
+}
+</script>
+</body>
+</html>
